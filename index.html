@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS TOKYO: 2060</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- CRT Screen Effect -->
+    <div class="crt-overlay"></div>
+    <div class="scanline"></div>
+
+    <!-- Navigation -->
+    <nav class="cyber-nav">
+        <div class="logo">
+            <i class="fa-solid fa-satellite-dish pulse-neon"></i>
+            <span>NEXUS_TOKYO // <span class="sys-status">ONLINE</span></span>
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn active" data-target="nexus-map">01_MAPA</button>
+            <button class="nav-btn" data-target="math-lab">02_LABORATORIO</button>
+            <button class="nav-btn" data-target="future-japan">03_FUTURO</button>
+        </div>
+        <div class="time-display">
+            AÑO: <span id="current-year-nav" class="neon-text">1950</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- PAGE 1: NEXUS MAP -->
+        <section id="nexus-map" class="page-section active">
+            <div id="map-container"></div>
+            
+            <!-- Left Panel: KPIs -->
+            <div class="hud-panel left-panel cyber-glass">
+                <h2>ESTADO NACIONAL</h2>
+                <div class="kpi-box">
+                    <span class="kpi-label">POBLACIÓN TOTAL</span>
+                    <span class="kpi-value" id="kpi-population">83,200,000</span>
+                </div>
+                <div class="kpi-box">
+                    <span class="kpi-label">EDAD PROMEDIO</span>
+                    <span class="kpi-value" id="kpi-age">22.3</span>
+                </div>
+                <div class="kpi-box">
+                    <span class="kpi-label">TASA NATALIDAD</span>
+                    <span class="kpi-value" id="kpi-birth">28.1‰</span>
+                </div>
+                <div class="kpi-box">
+                    <span class="kpi-label">DENSIDAD TOKIO</span>
+                    <span class="kpi-value" id="kpi-density">4,120 <small>hab/km²</small></span>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="popChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel: Storytelling -->
+            <div class="hud-panel right-panel cyber-glass">
+                <div class="story-header">
+                    <i class="fa-solid fa-terminal"></i> REGISTRO HISTÓRICO
+                </div>
+                <div class="story-content" id="story-text">
+                    <div class="typing-effect">
+                        > Inicializando sistema...<br>
+                        > Año 1950. Japón se reconstruye tras la guerra.<br>
+                        > Millones de vidas comienzan una nueva historia.<br>
+                        > Focos de población estables.
+                    </div>
+                </div>
+                
+                <div class="status-bars mt-4">
+                    <div class="bar-label">ENERGÍA URBANA</div>
+                    <div class="cyber-bar">
+                        <div class="cyber-bar-fill" id="bar-urban" style="width: 30%;"></div>
+                    </div>
+                    <div class="bar-label mt-2">MIGRACIÓN RURAL</div>
+                    <div class="cyber-bar">
+                        <div class="cyber-bar-fill" id="bar-rural" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom: Time Slider -->
+            <div class="slider-container cyber-glass">
+                <div class="slider-header">
+                    <span>CONTROL TEMPORAL</span>
+                    <span id="slider-year-display" class="neon-text">1950</span>
+                </div>
+                <input type="range" id="time-slider" min="1950" max="2060" value="1950" step="1" class="cyber-slider">
+                <div class="slider-marks">
+                    <span>1950</span>
+                    <span>1980</span>
+                    <span>2000</span>
+                    <span>2025</span>
+                    <span>2040</span>
+                    <span>2060</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: MATHEMATICAL LAB -->
+        <section id="math-lab" class="page-section hidden">
+            <div class="lab-container">
+                <div class="lab-left cyber-glass" data-aos="fade-right">
+                    <h2>MODELO LOGÍSTICO MODIFICADO</h2>
+                    <div class="equation-box">
+                        <p>Ecuación Diferencial de Crecimiento Poblacional:</p>
+                        <div class="math-render">
+                            $$ \frac{dP}{dt} = r(t) \cdot P \left( 1 - \frac{P}{K(t)} \right) - M(t) $$
+                        </div>
+                    </div>
+                    
+                    <div class="variables-explanation">
+                        <div class="var-item tooltip" data-tip="Población actual en el tiempo t.">
+                            <span class="var-name">\( P(t) \)</span>
+                        </div>
+                        <div class="var-item tooltip" data-tip="Tasa de crecimiento dinámico. Afectada por economía y políticas.">
+                            <span class="var-name">\( r(t) \)</span>
+                        </div>
+                        <div class="var-item tooltip" data-tip="Capacidad de carga. Disminuye en zonas rurales, aumenta en Tokio.">
+                            <span class="var-name">\( K(t) \)</span>
+                        </div>
+                        <div class="var-item tooltip" data-tip="Factor de migración hacia la Megaciudad.">
+                            <span class="var-name">\( M(t) \)</span>
+                        </div>
+                    </div>
+
+                    <div class="numerical-methods mt-4">
+                        <h3>MÉTODOS NUMÉRICOS</h3>
+                        <p>Simulación ejecutada vía <span class="highlight">Runge-Kutta de 4to Orden (RK4)</span> para máxima precisión predictiva.</p>
+                        <div class="chart-container-small">
+                            <canvas id="errorChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-right cyber-glass" data-aos="fade-left">
+                    <h2><i class="fa-brands fa-python"></i> MOTOR PYTHON VS <i class="fa-brands fa-js"></i> JS</h2>
+                    <div class="code-editor">
+                        <div class="editor-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="file-name">simulation.py</span>
+                        </div>
+                        <pre><code class="language-python">
+def demographic_model(P, t, r_func, K_func, M_func):
+    """
+    Core demographic differential equation solver.
+    """
+    r = r_func(t)
+    K = K_func(t)
+    M = M_func(t)
+    
+    dPdt = r * P * (1 - P/K) - M
+    return dPdt
+
+# Runge-Kutta Integration
+def solve_rk4(P0, t_span):
+    # System processes the future...
+    pass
+                        </code></pre>
+                    </div>
+                    
+                    <button id="run-sim-btn" class="cyber-btn mt-4">
+                        <i class="fa-solid fa-bolt"></i> EJECUTAR SIMULACIÓN CRUZADA
+                    </button>
+                    
+                    <div id="sim-terminal" class="sim-terminal hidden mt-4">
+                        <p>> Inicializando clúster de cómputo...</p>
+                        <p>> Resolviendo matriz poblacional [2025-2060]...</p>
+                        <p>> Convergencia alcanzada. Error: 0.00014%</p>
+                        <p class="neon-text">> DATOS SINCRONIZADOS CON NEXUS MAP.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: THE FUTURE -->
+        <section id="future-japan" class="page-section hidden">
+            <div class="future-container">
+                <div class="timeline-panel cyber-glass" data-aos="fade-up">
+                    <h2>LÍNEA TEMPORAL DE DECLIVE</h2>
+                    <div class="timeline">
+                        <div class="timeline-item active" data-year="1950">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h3>1950</h3>
+                                <p>Reconstrucción</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="1980">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h3>1980</h3>
+                                <p>Milagro Económico</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="2000">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h3>2000</h3>
+                                <p>Expansión Máxima</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="2025">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h3>2025</h3>
+                                <p>Pico Urbano</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="2040">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h3>2040</h3>
+                                <p>Envejecimiento Acelerado</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item" data-year="2060">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <h3>2060</h3>
+                                <p>Declive Demográfico</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conclusion-panel cyber-glass mt-4" data-aos="fade-up" data-aos-delay="200">
+                    <h2><i class="fa-solid fa-brain"></i> MOTOR DE CONCLUSIONES IA</h2>
+                    <div id="ai-conclusion" class="typing-effect">
+                        Selecciona un punto en la línea temporal para generar análisis predictivo.
+                    </div>
+                </div>
+                
+                <div class="documentary-controls mt-4 text-center">
+                    <button id="btn-documentary" class="cyber-btn large">
+                        <i class="fa-solid fa-play"></i> REPRODUCIR HISTORIA (MODO DOCUMENTAL)
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
